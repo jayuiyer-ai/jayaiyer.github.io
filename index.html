@@ -3,283 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jaya Iyer — Performance Coaching</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-:root{
-  --teal:#1F4E5F;--teal-mid:#2E7D8C;--teal-pale:#EBF5F8;
-  --gold:#9A7B3A;--cream:#FAFAF7;--off:#F3F1EC;
-  --ink:#1A1A18;--ink-mid:#44443F;--ink-light:#87877F;
-  --rule:rgba(31,78,95,0.12);
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'DM Sans',system-ui,sans-serif;
-}
-html{scroll-behavior:smooth;}
-body{font-family:var(--sans);background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;height:60px;background:rgba(250,250,247,0.93);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--rule);}
-.nav-name{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--teal);text-decoration:none;}
-.nav-email{font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;color:var(--cream);background:var(--teal);padding:9px 22px;transition:background 0.2s;}
-.nav-email:hover{background:var(--teal-mid);}
-
-/* HERO */
-.hero{min-height:100vh;padding-top:60px;display:grid;grid-template-columns:1.1fr 0.9fr;}
-.hero-l{background:var(--teal);display:flex;flex-direction:column;justify-content:center;padding:9vw 5vw 9vw 9vw;position:relative;overflow:hidden;}
-.hero-l::before{content:'';position:absolute;bottom:-100px;right:-60px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(255,255,255,0.05);pointer-events:none;}
-.tag{font-size:10px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:rgba(168,216,224,0.65);margin-bottom:2.2rem;animation:up 0.6s ease both;animation-delay:0.1s;}
-.hero-h{font-family:var(--serif);font-size:clamp(34px,4vw,58px);font-weight:300;line-height:1.1;color:#fff;margin-bottom:2rem;animation:up 0.6s ease both;animation-delay:0.22s;}
-.hero-h em{font-style:italic;color:rgba(168,216,224,0.9);}
-.hero-sub{font-size:16px;font-weight:300;line-height:1.9;color:rgba(255,255,255,0.55);max-width:380px;margin-bottom:2.8rem;animation:up 0.6s ease both;animation-delay:0.36s;}
-.hero-btn{display:inline-block;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);background:rgba(168,216,224,0.88);padding:13px 30px;text-decoration:none;align-self:flex-start;transition:background 0.2s;animation:up 0.6s ease both;animation-delay:0.5s;}
-.hero-btn:hover{background:#fff;}
-.hero-r{background:var(--off);display:flex;flex-direction:column;justify-content:center;padding:9vw 9vw 9vw 5vw;animation:up 0.7s ease both;animation-delay:0.28s;}
-.pull{font-family:var(--serif);font-size:clamp(20px,2.1vw,25px);font-weight:400;font-style:italic;line-height:1.6;color:var(--teal);border-left:2px solid var(--gold);padding-left:1.6rem;margin-bottom:2rem;}
-.hero-body{font-size:16px;font-weight:300;line-height:1.95;color:var(--ink-mid);}
-.hero-body p+p{margin-top:1.1rem;}
-
-/* WHAT */
-.what{background:var(--cream);padding:7rem 9vw;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start;}
-.eyebrow{font-size:10px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:1.2rem;}
-.sh{font-family:var(--serif);font-size:clamp(26px,3vw,41px);font-weight:400;line-height:1.18;color:var(--teal);margin-bottom:1.5rem;}
-.what-body{font-size:16px;font-weight:300;line-height:1.95;color:var(--ink-mid);}
-.what-body p+p{margin-top:1.1rem;}
-.what-quote{font-family:var(--serif);font-size:clamp(21px,2.2vw,27px);font-weight:400;font-style:italic;line-height:1.55;color:var(--teal);padding:1.6rem 2rem;background:var(--teal-pale);border-left:2px solid var(--teal-mid);margin-bottom:1.8rem;}
-.what-list{list-style:none;}
-.what-list li{font-size:15px;font-weight:300;line-height:1.85;color:var(--ink-mid);padding:0.65rem 0;border-bottom:0.5px solid var(--rule);display:flex;gap:0.8rem;}
-.what-list li::before{content:'—';color:var(--teal-mid);flex-shrink:0;}
-
-/* ABOUT */
-.about{background:var(--teal);padding:7rem 9vw;display:grid;grid-template-columns:auto 1fr 1.5fr;gap:4vw;align-items:start;}
-.about-name{font-family:var(--serif);font-size:33px;font-weight:400;color:#fff;margin-bottom:0.3rem;}
-.about-role{font-size:11px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:rgba(168,216,224,0.65);margin-bottom:1.5rem;}
-.about-divider{width:36px;height:1px;background:var(--gold);margin-bottom:1.8rem;}
-.about-creds{list-style:none;}
-.about-creds li{font-size:14px;font-weight:300;line-height:1.8;color:rgba(255,255,255,0.55);padding:0.45rem 0;border-bottom:0.5px solid rgba(255,255,255,0.08);display:flex;gap:0.7rem;}
-.about-creds li::before{content:'—';color:rgba(168,216,224,0.5);flex-shrink:0;}
-.about-body p{font-size:17px;font-weight:300;line-height:1.95;color:rgba(255,255,255,0.65);margin-bottom:1.3rem;}
-.about-body p:last-child{margin-bottom:0;}
-.about-body strong{font-weight:400;color:rgba(255,255,255,0.9);}
-
-/* CTA */
-.cta{background:var(--off);padding:7rem 9vw;display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center;}
-.cta-h{font-family:var(--serif);font-size:clamp(24px,3vw,41px);font-weight:300;line-height:1.2;color:var(--teal);}
-.cta-h em{font-style:italic;}
-.cta-sub{font-size:15px;font-weight:300;color:var(--ink-light);margin-top:0.9rem;line-height:1.8;}
-.cta-btn{display:inline-block;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream);background:var(--teal);padding:16px 36px;text-decoration:none;white-space:nowrap;transition:background 0.2s;}
-.cta-btn:hover{background:var(--teal-mid);}
-
-/* FOOTER */
-footer{background:#111;padding:2rem 9vw;display:flex;align-items:center;justify-content:space-between;}
-.f-name{font-family:var(--serif);font-size:16px;font-weight:400;color:rgba(255,255,255,0.28);}
-.f-note{font-size:11px;color:rgba(255,255,255,0.16);letter-spacing:0.05em;}
-
-/* SCROLL REVEAL */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.65s ease,transform 0.65s ease;}
-.reveal.in{opacity:1;transform:none;}
-
-@keyframes up{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
-
-/* FORM */
-.cta{background:var(--off);padding:7rem 9vw;display:grid;grid-template-columns:1fr 1.4fr;gap:5vw;align-items:start;}
-.cta-form{display:flex;flex-direction:column;gap:1rem;}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-.form-input{font-family:var(--sans);font-size:15px;font-weight:300;color:var(--ink);background:#fff;border:0.5px solid var(--rule);border-bottom:1.5px solid var(--teal-mid);padding:12px 14px;width:100%;outline:none;transition:border-color 0.2s;}
-.form-input:focus{border-bottom-color:var(--teal);}
-.form-input::placeholder{color:var(--ink-light);}
-.form-textarea{min-height:120px;resize:vertical;}
-.form-btn{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream);background:var(--teal);border:none;padding:14px 28px;cursor:pointer;align-self:flex-start;transition:background 0.2s;}
-.form-btn:hover{background:var(--teal-mid);}
-.form-note{font-size:14px;font-weight:400;color:rgba(255,255,255,0.7);font-weight:300;color:var(--ink-light);margin-top:0.2rem;}
-
-/* OFFER BANNER */
-.offer-banner {
-  background: var(--off);
-  padding: 4rem 9vw;
-  border-top: 0.5px solid var(--rule);
-}
-.offer-banner-text {
-  font-family: var(--serif);
-  font-size: clamp(22px, 2.4vw, 31px);
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.4;
-  color: var(--teal);
-  border-left: 4px solid var(--gold);
-  padding-left: 2rem;
-  max-width: 900px;
-}
-
-/* PHOTO */
-.about-photo {
-  width: 260px;
-  height: auto;
-  display: block;
-  filter: grayscale(15%);
-}
-
-/* BECOMES POSSIBLE */
-.becomes-possible {
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--teal);
-  margin-bottom: 1.4rem;
-  letter-spacing: 0.01em;
-}
-
-/* OFFER STATEMENT */
-.offer-statement {
-  font-family: var(--serif);
-  font-size: clamp(30px, 3.5vw, 44px);
-  font-weight: 500;
-  font-style: italic;
-  line-height: 1.45;
-  color: #fff;
-  border-left: 4px solid var(--gold);
-  padding-left: 1.8rem;
-  margin: 2.5rem 0 1.8rem;
-}
-
-/* RESPONSIVE */
-@media(max-width:800px){
-  .hero{grid-template-columns:1fr;min-height:auto;}
-  .hero-l{padding:5rem 7vw 3.5rem;}
-  .hero-r{padding:3.5rem 7vw 5rem;}
-  .what{grid-template-columns:1fr;gap:3rem;padding:5rem 7vw;}
-  .about{grid-template-columns:1fr;gap:2rem;padding:5rem 7vw;}
-  .about-photo{width:160px;}
-  .cta{grid-template-columns:1fr;gap:2.5rem;padding:5rem 7vw;}
-  .form-row{grid-template-columns:1fr;}
-  footer{flex-direction:column;gap:0.7rem;text-align:center;}
-}
-</style>
+<title>Depth coaching for high performers | Jaya Iyer</title>
+<meta name="description" content="Depth coaching for engineers, architects and managers whose work is going fine and whose life isn&#x27;t. From a technology leader who still does the job.">
+<link rel="canonical" href="https://jayaiyercoaching.com/">
+<meta property="og:title" content="Depth coaching for high performers | Jaya Iyer">
+<meta property="og:description" content="Depth coaching for engineers, architects and managers whose work is going fine and whose life isn&#x27;t. From a technology leader who still does the job.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jayaiyercoaching.com/">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jaya Iyer", "jobTitle": "Jungian depth coach in training", "description": "Principal at a leading technology firm (FAANG) and Jungian depth coach in training, working with high performers.", "url": "https://jayaiyercoaching.com/", "image": "https://jayaiyercoaching.com/img/jaya-portrait-900.jpg"}</script>
 </head>
 <body>
-
-<nav>
-  <a class="nav-name" href="#">Jaya Iyer</a>
-  <a class="nav-email" href="#contact">Get in Touch</a>
-</nav>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html">Jaya Iyer</a>
+<nav class="links" aria-label="Main"><a href="approach.html">Approach</a><a href="sessions.html">Free sessions</a><a href="postmortem.html">Free pattern-mapping tool</a><a href="writing.html">Writing</a><a href="resources.html">Resources</a><a href="faq.html">FAQ</a><a href="about.html">About</a></nav>
+<a class="btn" href="start.html">Apply for free sessions</a>
+</div></header>
+<main>
 
 <div class="hero">
-  <div class="hero-l">
-    <p class="tag">Performance Coaching</p>
-    <h1 class="hero-h">
-      You've mastered<br>
-      your professional game.<br>
-      <em>Nobody coached you<br>
-      on the rest.</em>
-    </h1>
-    <p class="hero-sub">
-      You provide. You care. You show up. You've built something real.
-      And you still feel like a ghost in your own house.
-    </p>
-    <a class="hero-btn" href="#what">Keep reading</a>
-  </div>
-  <div class="hero-r">
-    <p class="pull">
-      "I'm doing everything right.
-      I don't understand why
-      nothing's changing."
-    </p>
-    <div class="hero-body">
-      <p>Most high-performers have been coached on how to do better at work. Nobody coaches them on the part of life where everything else either holds together or falls apart.</p>
-      <p>That gap between who you are at work and who you are at home is where I work.</p>
-    </div>
-  </div>
+ <div class="hero-l">
+  <p class="kicker">Depth coaching from a technology leader who still does the job</p>
+  <h1>You think in systems.<br><em>So does this work.</em></h1>
+  <p class="sub">Depth coaching for high performers: engineers, architects, managers and other people who think for a living. Work is going fine. Something else isn't.</p>
+  <p class="sub">Do the inner work that makes you sharper at work and present at home.</p>
+  <div class="ctas"><a class="btn" href="sessions.html">Try two free sessions</a><a class="btn ghost" href="postmortem.html">Map your patterns for free</a></div>
+  <p class="trust">I take a small number of clients at a time.</p>
+  <p class="byline">Jaya Iyer, Principal at a leading technology firm (FAANG)</p>
+ </div>
+ <div class="hero-r">
+  <img class="hero-photo" src="img/jaya-portrait-900.jpg" srcset="img/jaya-portrait-560.jpg 560w, img/jaya-portrait-900.jpg 900w" sizes="(max-width:880px) 92vw, 30vw" alt="Jaya Iyer, smiling, outdoors under trees" width="900" height="900" fetchpriority="high">
+  <p class="pull">"I'm doing everything right. Why does it feel like this?"</p>
+  <ul class="hero-why"><li><strong>I'm still inside your world.</strong> I work in technology today, so I know the pressure from the inside.</li><li><strong>Depth work you can follow.</strong> We trace the pattern like an incident, and you get it on paper.</li><li><strong>Two real sessions first.</strong> An intake and a written map before you pay anything.</li></ul>
+ </div>
 </div>
 
-<section class="what reveal" id="what">
-  <div>
-    <p class="eyebrow">What this is</p>
-    <h2 class="sh">The inner work that drives outer results.</h2>
-    <div class="what-body">
-      <p>You've tried the obvious things. The gifts, the trips, asking about their day. Giving more space. Taking on more at home. Reading the book that was supposed to help. Trying to be more present, more patient, more available.</p>
-      <p>You've worked on yourself. You understand the patterns. You can explain exactly where they come from.</p>
-      <p>And yet the people closest to you don't feel it. You're not as connected as you want to be. Not as respected. Not as seen. The relationship doesn't feel the way you thought it would when you built everything around it.</p>
-      <p>You understood the problem. You went home. Nothing changed.</p>
-      <p>The pattern that drives change lives in the unconscious. I work to bring that to light — so the change you’ve been trying to make actually sticks.</p>
-      </div>
-  </div>
-  <div>
-    <p class="becomes-possible">Here's what becomes possible:</p>
-    <blockquote class="what-quote">
-      "I had optimised everything except the one variable that was limiting all of it."
-    </blockquote>
-    <ul class="what-list">
-      <li>The people closest to you see you differently — with respect, not management.</li>
-      <li>You're actually present in your closest relationships — not managing them from a distance.</li>
-      <li>The anger that used to come out sideways has somewhere to go.</li>
-      <li>You stop repeating the same pattern. In this relationship or the next.</li>
-      <li>Clearer thinking and sharper focus at work.</li>
-      <li>More energy, more presence, more enjoyment of your own life; not just at home, but everywhere.</li>
-    </ul>
-  </div>
-</section>
+<section class="band blue-soft"><div class="wrap"><p class="eyebrow">What clients say</p><div class="tgrid compact"><figure class="testimonial"><blockquote>&ldquo;Her approach is unique, holistic and comprehensive, like peeling an onion layer by layer to reveal the root causes of my emotions and behaviours.&rdquo;</blockquote><figcaption>Tech professional from Seattle</figcaption></figure><figure class="testimonial"><blockquote>&ldquo;I've made more progress in four sessions with Jaya than I did in two years of therapy.&rdquo;</blockquote><figcaption>Coaching client</figcaption></figure><figure class="testimonial"><blockquote>&ldquo;You have an uncanny way of providing a safe space for people to talk about who they really are without the need for a mask.&rdquo;</blockquote></figure></div></div></section>
 
-<section class="about reveal" id="about">
-  <img class="about-photo" src="photo.jpeg" alt="Jaya Iyer">
-  <div>
-    <h2 class="about-name">Jaya Iyer</h2>
-    <p class="about-role">Performance Coach</p>
-    <div class="about-divider"></div>
-    <ul class="about-creds">
-      <li>Trained in Jungian-informed depth methodology</li>
-      <li>Emotional Power Integration practitioner</li>
-      <li>Senior leader at Amazon</li>
-      <li>Works alongside therapy — not as a replacement</li>
-    </ul>
-  </div>
-  <div class="about-body">
-    <p>I'm a senior technology leader at Amazon, a poet, an entrepreneur, and a mom. I love to travel, and I enjoy dancing and standup comedy.</p>
-    <p>I know what it is to hold a lot simultaneously — and to have spent years figuring out why performing well on the outside didn't always feel the way it was supposed to on the inside.</p>
-    <p>That's what led me to this work. The inner work that produces lasting change isn't a soft add-on to high performance. It's the missing variable.</p>
-    <p>If something on this page stopped you, send me an email. I'll write back personally.</p>
-  </div>
-</section>
-<div class="offer-banner">
-  <p class="offer-banner-text">I work with high-performers who excel at their careers and are ready to bring that same focus and intentionality to their relationships.</p>
+<section class="band white"><div class="wrap split">
+ <div><p class="eyebrow">Free tool</p><h2>Map your patterns.</h2>
+ <p class="lede">You'd never close an incident without understanding why it happened. Do the same for one moment in your own life, like snapping at home or replaying a meeting at 2am.</p>
+ <p style="color:var(--mid)">About 10 minutes. You leave with a one-page map of your loop and one action item for the week. Your answers stay in your browser, and there's no email needed.</p>
+ <p><a class="btn" href="postmortem.html">Start your pattern map</a></p></div>
+ <div class="steplist"><p class="steplist-h">Six steps</p><p>Incident, trigger, response, root cause, impact, and one action item, with a day-7 retro.</p><p><a href="postmortem.html#how">How pattern mapping works &rarr;</a></p></div>
+</div></section>
+
+<section class="tint" id="contact"><div class="wrap grid2">
+<div><p class="eyebrow">Start here</p><h2>Two free sessions, intake included.</h2><p class="lede">You shouldn't have to buy coaching on the strength of a sales call. Try the work first, then decide.</p>
+<p style="color:var(--mid)">Fill in a short intake form. If it looks like a fit, I'll invite you to book your first session. By the end of the second, you'll know whether this works for you, and so will I.</p></div>
+<div><ol class="mini"><li><strong>Session 1: Intake: where you are</strong><span>We start with what's going on now, in your words.</span></li><li><strong>Session 2: The map and a first shift</strong><span>Together, we go deeper into what is driving your pattern, work with the feelings underneath it, and identify a first shift you can put into practice.</span></li></ol>
+<p style="margin-top:1.2rem"><a class="btn" href="start.html">Apply for your free sessions</a> <a href="sessions.html" style="margin-left:1rem">How the sessions work &rarr;</a></p>
 </div>
+</div></section>
 
-<div class="cta reveal" id="contact">
-  <div class="cta-left">
-    <h2 class="cta-h">
-      Ready to close<br>
-      <em>that gap?</em>
-    </h2>
-    <p class="cta-sub">
-      Tell me a little about where you are.<br>
-      I'll write back personally.
-    </p>
+<section class="band"><div class="wrap">
+ <div class="split">
+  <div><p class="eyebrow">Sound familiar?</p><h2>You are the person everyone counts on.<br><em>So who do you count on?</em></h2></div>
+  <div>
+   <p class="lede"><strong>Life doesn't pause. Neither does the work.</strong> Maybe you're going through a divorce. Maybe there's a new baby at home. Maybe there are layoff rumors at work. Maybe your marriage has gone quiet, with no closeness left. Maybe a parent is starting to forget things.</p>
+   <p style="color:var(--mid)">And the work keeps coming. Deadlines. PRs to merge. Customer issues to troubleshoot. No room for a mistake in production. Context switching all day, travel, staying off the performance list, and proving your worth again and again.</p>
+   <p style="color:var(--mid)">So you hold it together, because that's what you do. And when the noise finally stops, the whispers start. Is this it? Was this the Kool-Aid we all drank?</p>
   </div>
-  <form class="cta-form" action="https://formspree.io/f/mqejrpkz" method="POST">
-    <input type="hidden" name="_subject" value="New enquiry from jayaiyer.com">
-    <input type="hidden" name="_replyto" id="reply-to">
-    <div class="form-row">
-      <input class="form-input" type="text" name="name" placeholder="Name" required>
-      <input class="form-input" type="email" name="email" placeholder="Best way to reach you (email or phone)" required oninput="document.getElementById('reply-to').value=this.value">
-    </div>
-    <textarea class="form-input form-textarea" name="message" placeholder="Tell me what you'd like to work on." required></textarea>
-    <button class="form-btn" type="submit">Send Message</button>
-    
-  </form>
+ </div>
+ <h3 class="qhead">Questions nobody asks out loud</h3>
+ <ul class="qs two"><li><a href="writing/success-feels-empty.html">I have everything I worked for. Why does it feel empty?<span aria-hidden="true">&rarr;</span></a></li><li><a href="writing/ai-changing-my-job-feels-personal.html">AI is changing my job. Why does it feel so personal?<span aria-hidden="true">&rarr;</span></a></li></ul>
+ <p><a href="writing.html">All writing &rarr;</a></p>
+</div></section>
+
+<section class="band navy"><div class="wrap split">
+ <div><p class="eyebrow">The approach</p><h2>You can't debug what you won't feel.</h2>
+ <p class="lede">You understand the patterns. You can explain exactly where they come from. And you went home and nothing changed. That's because the pattern driving it is unconscious, and the way in is through what you feel, including the feelings you've learned to work around.</p>
+ <p><a href="approach.html">How the approach works &rarr;</a></p></div>
+ <div><figure class="jung"><blockquote>&ldquo;The psychological rule says that when an inner situation is not made conscious, it happens outside, as fate.&rdquo;</blockquote><figcaption>C. G. Jung, <cite>Aion</cite> (Collected Works, vol. 9ii, para. 126)</figcaption><p>In other words, emotions you avoid end up running your life.</p></figure></div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+ <div><p class="eyebrow">My story</p><h2>I had a successful life. I wanted it to feel like mine.</h2>
+ <p class="lede">From the outside, I had it all. And yet I felt restless. Then my divorce shook my sense of who I was. I had to rebuild my life almost from scratch. This time, I was determined to build a life that felt authentic, at work, at home and within myself.</p>
+ <p><a href="about.html">Read my story &rarr;</a></p></div>
+ <div><p class="eyebrow">Why me</p>
+ <p class="lede">I've spent 25 years in technology, and today I'm a Principal at a leading technology firm. At work, we don't fix the same outage twice. We find the mechanism behind it.</p>
+ <p style="color:var(--mid)">People have mechanisms too, and most of them are unconscious. We bring the pattern into the light, let you feel what it's been holding, and then turn what we find into steps you can repeat in your real life.</p>
+ <p><a href="approach.html#why">Why work with me &rarr;</a></p></div>
+</div></section>
+
+<section class="dark" id="signup"><div class="wrap grid2">
+<div><p class="eyebrow" style="color:var(--mist)">Root Cause newsletter</p><h2>Get the 6-week Pattern Audit</h2><p>One short email a week for six weeks. Each one gives you a single practice to find the loop you keep running, and what it's protecting. Then Root Cause, my weekly note, if you want it.</p></div>
+<div><form data-form="newsletter" method="POST">
+<div class="signup"><input aria-label="Email" type="email" name="email" placeholder="Your email" required><button class="btn light" type="submit">Send me week one</button></div>
+<fieldset class="topics"><legend>After the six weeks, send me notes on:</legend><label><input type="checkbox" name="topics" value="work" checked> Work and burnout</label><label><input type="checkbox" name="topics" value="home" checked> Home and relationships</label><label><input type="checkbox" name="topics" value="identity" checked> Identity and meaning</label></fieldset>
+<p class="form-note" aria-live="polite"></p>
+<p style="font-size:14px">No spam, no selling your address. Unsubscribe in one click.</p>
+</form></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div class="fl"><span class="f-brand">Jaya Iyer</span><span>Depth coaching for high performers</span></div>
+<div class="fl"><a href="approach.html">Approach</a><a href="sessions.html">Two free sessions</a><a href="postmortem.html">Free pattern-mapping tool</a><a href="writing.html">Writing</a><a href="resources.html">Resources</a></div>
+<div class="fl"><a href="newsletter.html">Root Cause newsletter</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="about.html#write">Write to me</a><a href="start.html">Apply for free sessions</a></div>
 </div>
-
-<footer>
-  <span class="f-name">Jaya Iyer</span>
-  <span class="f-note">Performance Coaching</span>
-</footer>
-
-<script>
-const obs = new IntersectionObserver(
-  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }),
-  { threshold: 0.1 }
-);
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-</script>
-
+<p class="small">Coaching is not therapy and does not replace medical or mental health care. If you are in crisis or thinking about harming yourself, call or text 988 in the US, or your local emergency number. &copy; 2026 Jaya Iyer.</p>
+</div></footer>
+<script src="js/site.js"></script>
 </body>
 </html>

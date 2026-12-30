@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Map your patterns | Free pattern-mapping tool</title>
+<meta name="description" content="A free 10-minute pattern-mapping tool for high performers: trace one bad moment and leave with a one-page map of your loop and one action item.">
+<link rel="canonical" href="https://jayaiyercoaching.com/postmortem.html">
+<meta property="og:title" content="Map your patterns | Free pattern-mapping tool">
+<meta property="og:description" content="A free 10-minute pattern-mapping tool for high performers: trace one bad moment and leave with a one-page map of your loop and one action item.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jayaiyercoaching.com/postmortem.html">
+<link rel="stylesheet" href="css/site.css">
+<meta property="og:image" content="https://jayaiyercoaching.com/img/pattern-map-share.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html">Jaya Iyer</a>
+<nav class="links" aria-label="Main"><a href="approach.html">Approach</a><a href="sessions.html">Free sessions</a><a href="postmortem.html" aria-current="page">Free pattern-mapping tool</a><a href="writing.html">Writing</a><a href="resources.html">Resources</a><a href="faq.html">FAQ</a><a href="about.html">About</a></nav>
+<a class="btn" href="start.html">Apply for free sessions</a>
+</div></header>
+<main>
+
+<section><div class="wrap narrow">
+ <p class="eyebrow">Free tool</p>
+ <h1>Map your patterns</h1>
+ <p class="lede">When a system fails, good engineering teams run a blameless review: what happened, why, and one change so it happens less. No blame, just the root cause. This tool does the same for one moment in your own life.</p>
+ <p style="color:var(--mid)">Pick a moment that keeps repeating. Snapping at home, replaying a meeting at 2am, working late again. It takes about 10 minutes. You leave with a one-page map of your loop and one small action item for the week.</p>
+ <p class="pm-privacy">Your answers stay in your browser. Nothing is sent or saved, and you don't need to give an email.</p>
+</div></section>
+<section class="tint"><div class="wrap narrow">
+ <form id="pm-form" class="pm" novalidate>
+  <fieldset class="pm-step"><legend><span class="pm-n">1</span> Incident</legend><label for="pm-incident">What happened? Facts only, like a log entry.</label><textarea id="pm-incident" name="incident" maxlength="1200" rows="3" aria-describedby="pm-incident-ex"></textarea><p class="pm-ex" id="pm-incident-ex">Example: Tuesday, 7:40pm. My kid spilled juice and I yelled.</p></fieldset><fieldset class="pm-step"><legend><span class="pm-n">2</span> Trigger</legend><label for="pm-trigger">What set it off? The moment just before.</label><textarea id="pm-trigger" name="trigger" maxlength="1200" rows="3" aria-describedby="pm-trigger-ex"></textarea><p class="pm-ex" id="pm-trigger-ex">Example: A message from my manager at 7:30 asking for a status update by morning.</p></fieldset><fieldset class="pm-step"><legend><span class="pm-n">3</span> Response</legend><p class="pm-prompt" id="pm-resp-help">What did you do? Pick the closest one.</p><div class="pm-opts" role="radiogroup" aria-describedby="pm-resp-help"><label class="pm-opt"><input type="radio" name="response" value="escalated"><span><strong>I escalated.</strong><br><span class="plain">I snapped.</span></span></label><label class="pm-opt"><input type="radio" name="response" value="offline"><span><strong>I went offline.</strong><br><span class="plain">I shut down or went quiet.</span></span></label><label class="pm-opt"><input type="radio" name="response" value="overdelivered"><span><strong>I over-delivered.</strong><br><span class="plain">I worked late to fix it.</span></span></label><label class="pm-opt"><input type="radio" name="response" value="tookover"><span><strong>I took over the project.</strong><br><span class="plain">I stepped in and fixed it for everyone.</span></span></label><label class="pm-opt"><input type="radio" name="response" value="ooo"><span><strong>I went out of office.</strong><br><span class="plain">I checked out: phone, drink, show.</span></span></label><label class="pm-opt"><input type="radio" name="response" value="stretch"><span><strong>I set a stretch goal.</strong><br><span class="plain">I moved straight to the next target.</span></span></label></div></fieldset><fieldset class="pm-step"><legend><span class="pm-n">4</span> Root cause</legend><label for="pm-rootcause">What was that reaction protecting you from? Be kind here. There&#x27;s usually a good reason.</label><textarea id="pm-rootcause" name="rootcause" maxlength="1200" rows="3" aria-describedby="pm-rootcause-ex"></textarea><p class="pm-ex" id="pm-rootcause-ex">Example: Feeling like I&#x27;m failing at work and at home at the same time.</p></fieldset><fieldset class="pm-step"><legend><span class="pm-n">5</span> Impact</legend><label for="pm-impact">What did it cost you, and the people around you?</label><textarea id="pm-impact" name="impact" maxlength="1200" rows="3" aria-describedby="pm-impact-ex"></textarea><p class="pm-ex" id="pm-impact-ex">Example: My kid cried. I lay awake replaying it.</p></fieldset>
+  <p class="pm-error" id="pm-error" role="alert"></p>
+  <div class="pm-actions"><button class="btn" type="submit">Build my map</button> <button class="btn ghost-dark" type="reset" id="pm-reset">Start over</button></div>
+ </form>
+ <div id="pm-result" class="pm-result" hidden>
+  <h2 id="pm-result-h" tabindex="-1">Your map</h2>
+  <div id="pm-map"></div>
+  <div class="pm-actions no-print"><button class="btn" type="button" id="pm-print">Print or save as PDF</button> <button class="btn ghost-dark" type="button" id="pm-copy">Copy as text</button></div>
+  <p class="form-note" id="pm-copy-note" aria-live="polite"></p>
+  <div class="pm-next no-print">
+   <h3>Get a reminder for your day-7 retro</h3>
+   <p style="color:var(--mid)">Optional. Leave your email and I'll send the retro questions in seven days, then the 6-week Pattern Audit. Only your email is sent. Your answers above stay in your browser.</p>
+   <form data-form="newsletter" method="POST"><div class="signup"><input aria-label="Email" id="pm-email" type="email" name="email" placeholder="Your email" required><button class="btn" type="submit">Email me the retro</button></div><p class="form-note" aria-live="polite"></p></form>
+   <h3>What one map can't show you</h3>
+   <p style="color:var(--mid)">One incident shows you one loop. The pattern shows up across all of them, and it's hard to see from the inside. That's what we do together in <a href="sessions.html">session two of your free sessions</a>.</p>
+   <p style="color:var(--mid)">Want more on your own first? The <a href="newsletter.html">6-week Pattern Audit</a> takes this one step at a time.</p>
+  </div>
+ </div>
+ <p class="pm-crisis">If this brought up more than a bad week, and you're thinking about harming yourself, please talk to someone today. In the US, call or text 988 any time.</p>
+</div></section>
+<section><div class="wrap narrow">
+ <h2>What a finished map looks like</h2>
+ <p style="color:var(--mid)">An invented example, so you can see the format before you start.</p>
+ <div class="map"><p class="map-label">Example: Sam, a staff engineer (invented)</p><h3 class="map-title">Sam&#x27;s pattern map</h3><dl><dt>Incident</dt><dd>Sunday, 8pm. Checked the team channel &quot;just once&quot; and was short with my partner at dinner.</dd><dt>Trigger</dt><dd>Saw a design decision made without me.</dd><dt>Response</dt><dd>I over-delivered. (I worked late to fix it.)</dd><dt>Root cause</dt><dd>Fear of being replaceable. Being the one who knows everything has kept me safe for years.</dd><dt>Impact</dt><dd>Sunday evening with my family, my sleep, and a foggy Monday.</dd><dt>Action item</dt><dd>Ship it at 80%. Pick one low-stakes thing you&#x27;d normally polish or answer tonight and leave it until morning. Write down what you&#x27;re afraid will happen, then what did.</dd><dt>Day-7 retro</dt><dd>How often did it happen this week? What did you notice when you tried the action item? What do you think it was protecting?</dd></dl></div>
+ <h2 id="how">Why mapping a pattern works</h2>
+ <p style="color:var(--mid)">Most advice stops at understanding. You read about the pattern, you nod, and nothing changes. Mapping a pattern forces two things understanding skips: the facts of one real moment, and one small experiment you can run this week.</p>
+ <p style="color:var(--mid)">The root cause step is where it gets interesting. Reactions that look like flaws are usually protection that once worked. Snapping protects you from feeling helpless. Over-delivering protects you from feeling replaceable. You can't change a reaction you're at war with, so the map treats it as information, not a verdict.</p>
+ <h2>Questions</h2>
+ <details><summary>Is anything I type saved?</summary><p>No. The tool runs in your browser. Nothing is sent to me or stored anywhere. If you close the page, your answers are gone, so print or copy your map first.</p></details>
+ <details><summary>Is this therapy?</summary><p>No. It's a self-reflection exercise. If you're struggling to get through the day, please talk to a doctor or therapist.</p></details>
+ <details><summary>What should I pick as my incident?</summary><p>Something small and recent that keeps repeating. Smaller is better. A five-second moment gives you more to work with than a whole bad month.</p></details>
+</div></section>
+<script>window.PM = {"responses": {"escalated": {"label": "I escalated.", "plain": "I snapped.", "action": "Clear the backlog", "text": "For seven days, before you walk in the door or close the laptop, finish this sentence three times: \"Today I didn't say ___.\" If you still snap, go back within the hour and say one line: \"That wasn't about you.\""}, "offline": {"label": "I went offline.", "plain": "I shut down or went quiet.", "action": "Send a status update", "text": "Once this week, when you feel yourself shutting down, say: \"I'm shutting down and I don't know why yet. Give me 20 minutes.\" Then come back when the 20 minutes are up."}, "overdelivered": {"label": "I over-delivered.", "plain": "I worked late to fix it.", "action": "Ship it at 80%", "text": "Pick one low-stakes thing you'd normally polish or answer tonight and leave it until morning. Write down what you're afraid will happen, then what did."}, "tookover": {"label": "I took over the project.", "plain": "I stepped in and fixed it for everyone.", "action": "Get the requirements first", "text": "When someone brings you a problem, give it 90 seconds and ask: \"Do you want a solution, or do you want me to hear it?\" While you wait for the answer, notice where the urge to fix it sits in your body."}, "ooo": {"label": "I went out of office.", "plain": "I checked out: phone, drink, show.", "action": "Keep a log", "text": "Each time you reach for the phone, the drink or the show, write down one word for what you felt right before. Don't stop doing it. Just log it."}, "stretch": {"label": "I set a stretch goal.", "plain": "I moved straight to the next target.", "action": "Goal freeze", "text": "No new target for seven days. When the urge comes, write: \"If I reach this, I'll finally feel ___.\" See how many of your past goals promised the same thing."}}, "retro": ["How often did it happen this week?", "What did you notice when you tried the action item?", "What do you think it was protecting?"]};</script>
+<script src="js/postmortem.js"></script>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div class="fl"><span class="f-brand">Jaya Iyer</span><span>Depth coaching for high performers</span></div>
+<div class="fl"><a href="approach.html">Approach</a><a href="sessions.html">Two free sessions</a><a href="postmortem.html">Free pattern-mapping tool</a><a href="writing.html">Writing</a><a href="resources.html">Resources</a></div>
+<div class="fl"><a href="newsletter.html">Root Cause newsletter</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="about.html#write">Write to me</a><a href="start.html">Apply for free sessions</a></div>
+</div>
+<p class="small">Coaching is not therapy and does not replace medical or mental health care. If you are in crisis or thinking about harming yourself, call or text 988 in the US, or your local emergency number. &copy; 2026 Jaya Iyer.</p>
+</div></footer>
+<script src="js/site.js"></script>
+</body>
+</html>
