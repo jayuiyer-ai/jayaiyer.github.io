@@ -309,3 +309,6 @@ figure.ph figcaption{font-size:14px;color:var(--light);margin-top:6px}
 .msg{margin-top:1.4rem;background:#fff;border-top:5px solid var(--orange);padding:22px 24px 10px}
 .msg h2{margin-top:0}
 .form-note:focus{outline:none}
+.qs.two li{border-top:0;border-bottom:1px solid var(--line)}
+.qs.two li:nth-child(-n+2){border-top:1px solid var(--line)}
+@media(max-width:700px){.qs.two li:nth-child(2){border-top:0}}
