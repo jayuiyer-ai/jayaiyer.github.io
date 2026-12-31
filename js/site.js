@@ -6,7 +6,15 @@
     bar.textContent = 'Draft preview for Jaya. Nothing here is live, and the forms send nothing.';
     document.body.prepend(bar);
   }
+  // Every newsletter and reminder signup goes here. Change this one address to move them to another list.
+  const signupUrl = 'https://formspree.io/f/mqejrpkz';
+  const signupSubject = {
+    newsletter: 'Newsletter signup from jayaiyercoaching.com',
+    reminder: 'Pattern map reminder signup from jayaiyercoaching.com'
+  };
   const thanks = {
+    newsletter: 'You\'re in. Week one will come to your inbox soon.',
+    reminder: 'You\'re in. The retro questions will come to your inbox.',
     message: 'Thank you. Your message is on its way to me, and I\'ll write back personally.',
     contact: 'Thank you. Your intake is on its way to me. I\'ll write back personally, and if it looks like a fit, we\'ll book a time.'
   };
@@ -15,16 +23,23 @@
       const note = f.querySelector('.form-note');
       if (!live) { e.preventDefault(); note.textContent = 'Preview only: this form is not connected here.'; return; }
       const kind = f.dataset.form;
-      if (kind === 'newsletter' && !f.getAttribute('action')) {
-        e.preventDefault(); note.textContent = 'Thanks. Signups open very soon.'; return;
-      }
       if (!thanks[kind] || !window.fetch) return;
       e.preventDefault();
+      const data = new FormData(f);
+      const signup = signupSubject[kind];
+      if (signup) {
+        const topics = data.getAll('topics').join(', ');
+        data.delete('topics');
+        data.append('_subject', signup);
+        data.append('list', kind);
+        if (f.querySelector('.topics')) data.append('topics', topics || 'none ticked');
+        if (kind === 'newsletter') data.append('page', location.pathname);
+      }
       const btn = f.querySelector('button[type=submit]');
       if (btn) btn.disabled = true;
       note.textContent = 'Sending...';
       try {
-        const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+        const r = await fetch(signup ? signupUrl : f.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         if (!r.ok) throw new Error(String(r.status));
         f.reset();
         for (const el of f.querySelectorAll('input,textarea,select,button')) el.disabled = true;
