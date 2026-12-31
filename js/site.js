@@ -6,7 +6,11 @@
     bar.textContent = 'Draft preview for Jaya. Nothing here is live, and the forms send nothing.';
     document.body.prepend(bar);
   }
-  // Every newsletter and reminder signup goes here. Change this one address to move them to another list.
+  // Signups join these MailerLite lists. If MailerLite can't be reached, the signup is emailed to Jaya through Formspree instead.
+  const listUrl = {
+    newsletter: 'https://assets.mailerlite.com/jsonp/2839889/forms/208327588713596744/subscribe',
+    reminder: 'https://assets.mailerlite.com/jsonp/2839889/forms/208327589502125916/subscribe'
+  };
   const signupUrl = 'https://formspree.io/f/mqejrpkz';
   const signupSubject = {
     newsletter: 'Newsletter signup from jayaiyercoaching.com',
@@ -17,6 +21,20 @@
     reminder: 'You\'re in. The retro questions will come to your inbox.',
     message: 'Thank you. Your message is on its way to me, and I\'ll write back personally.',
     contact: 'Thank you. Your intake is on its way to me. I\'ll write back personally, and if it looks like a fit, we\'ll book a time.'
+  };
+  const post = async (url, body) => {
+    const r = await fetch(url, { method: 'POST', body, headers: { Accept: 'application/json' } });
+    if (!r.ok) throw new Error(String(r.status));
+    return r;
+  };
+  const joinList = async (kind, data) => {
+    const body = new FormData();
+    body.append('fields[email]', data.get('email'));
+    if (data.has('topics')) body.append('fields[coaching_topics]', data.get('topics'));
+    body.append('ml-submit', '1');
+    body.append('anticsrf', 'true');
+    const result = await (await post(listUrl[kind], body)).json();
+    if (!result.success) throw new Error('not added');
   };
   for (const f of document.querySelectorAll('form[data-form]')) {
     f.addEventListener('submit', async e => {
@@ -32,16 +50,16 @@
         data.delete('topics');
         data.append('_subject', signup);
         data.append('list', kind);
-        if (f.querySelector('.topics')) data.append('topics', topics || 'none ticked');
+        if (kind === 'newsletter') data.append('topics', topics || (f.querySelector('.topics') ? 'none ticked' : 'not asked'));
         if (kind === 'newsletter') data.append('page', location.pathname);
       }
       const btn = f.querySelector('button[type=submit]');
       if (btn) btn.disabled = true;
       note.textContent = 'Sending...';
       try {
-        const r = await fetch(signup ? signupUrl : f.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (!r.ok) throw new Error(String(r.status));
-        f.reset();
+        if (signup) await joinList(kind, data).catch(() => post(signupUrl, data));
+        else await post(f.action, data);
+        if (!signup) f.reset();
         for (const el of f.querySelectorAll('input,textarea,select,button')) el.disabled = true;
         note.textContent = thanks[kind];
         note.setAttribute('tabindex', '-1');
